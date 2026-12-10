@@ -1,0 +1,104 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\setlength{\textwidth}{163mm}
+\setlength{\oddsidemargin}{-1.9mm}
+\setlength{\topmargin}{-15mm}
+\setlength{\textheight}{247mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\refname}{Referencias}
+
+\title{Familia paramétrica elíptica de cuadrados mágicos $3 \times 3$ primitivos\\
+con al menos siete cuadrados con signo ($+5 / -2$) en geometría $T_4$\\[4pt]
+\large Teorema \#1529 del Índice Maestro de MILO (\path{familia_parametrica_7de9_T4_magica_distinta_primitiva_8_150})}
+\author{Guillermo Antonio Rojas Avilés\\MILO, Honda, Tolima, Colombia\\\url{https://cuadradosmagicos3x3.com/}}
+\date{9 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+En el contexto del proyecto MILO sobre el problema abierto de existencia de un cuadrado mágico primitivo $3 \times 3$ de nueve cuadrados enteros estrictamente positivos ($+z^2 > 0$), la línea complementaria de cuadrados mágicos parciales $7/9$ explora parametrizaciones elípticas en $\mathbb{Z}$. El \textbf{Teorema \#1529} del Índice Maestro de MILO (\path{familia_parametrica_7de9_T4_magica_distinta_primitiva_8_150}, Sección 8.150) certifica que para toda tupla entera positiva $(a, b, c, d)$ con $a \ne b$, $\gcd(a, b) = 1$, $2 a^2 - b^2 = c^2$ y $a^2 + 8 b^2 = d^2$, la matriz paramétrica \texttt{matrizT4 a b} satisface universalmente las ocho sumas mágicas iguales a $12 a^2 b^2$, nueve entradas enteras no nulas y distintas dos a dos, primitividad global ($\gcd = 1$), al menos siete cuadrados con signo ($+5$ positivos incluyendo el centro $+(2ab)^2$, y $-2$ negativos en $c_{02} = -a^4$ y $c_{21} = -(a^2 - 2 b^2)^2$) en geometría $T_4$ ($3\,T_2 + 1\,T_0$, lados opuestos $c_{10}, c_{12}$ libres), y bloqueo modular $\bmod\,8$ en $c_{10} \equiv 7$ y $c_{12} \equiv 1 \pmod 8$. En este artículo exponemos su demostración completa y cuatro motores estructurales derivados —forma normal $(E, U, V)$, puente elíptico hacia $E_{\mathrm{MILO}} : Y^2 = t(t-16)(t-17)$, necesidad de hipótesis y testigo canónico $(97, 7, 137, 99)$ con conteo \emph{exacto} $7/9$—, todo verificado en Lean 4.36.0 + Mathlib sin \texttt{sorry} ni \texttt{native\_decide}.
+\end{abstract}
+
+\textbf{Palabras clave.} Cuadrados mágicos de cuadrados, cuadrados con signo ($\pm z^2$), familia paramétrica $7/9$, geometría $T_4$, curva elíptica $E_{\mathrm{MILO}}$, verificación formal en Lean 4.
+
+\section{Introducción y alcance del resultado}
+El problema principal de determinar si existe una matriz mágica primitiva $3 \times 3$ formada por nueve cuadrados enteros estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$) y distintos, con ocho sumas mágicas iguales, permanece abierto. Su marco moderno combina el análisis elíptico de Bremner \cite{bremner}, la formulación en enteros gaussianos y anillos finitos de Cain \cite{cain}, la existencia constructiva en órdenes $\ge 4$ probada por Rome y Yamagishi \cite{rome} y la geometría algebraica de la superficie asociada investigada por Auel y Singer \cite{auel}. En el proyecto MILO quedaron previamente cerrados los centros primitivos con a lo sumo dos divisores primos distintos (Niveles $N_1$ y $N_2$) y se mantiene activa la investigación sobre el nivel triprimo $N_3$ ($\omega(L) = 3$) en el dominio estrictamente positivo $+z^2 > 0$.
+
+Como línea complementaria sobre cuadrados mágicos parciales $7/9$ en el \textbf{dominio extendido con signo} ($\pm z^2 \in \mathbb{Z}$), la Sección 8.150 \cite{sec8150} construyó la matriz paramétrica en geometría $T_4$ ($3\,T_2 + 1\,T_0$, casillas opuestas $c_{10}, c_{12}$ libres):
+\[
+M(a, b) = \begin{pmatrix}
+4 b^2 (2 a^2 - b^2) & (a^2 + 2 b^2)^2 & -a^4 \\
+-(a^4 + 4 a^2 b^2 - 4 b^4) & 4 a^2 b^2 & a^4 + 12 a^2 b^2 - 4 b^4 \\
+a^2 (a^2 + 8 b^2) & -(a^2 - 2 b^2)^2 & 4 b^4
+\end{pmatrix}.
+\]
+Este artículo desarrolla la demostración completa y la certificación formal del \textbf{Teorema \#1529} del Índice Maestro de MILO (\path{familia_parametrica_7de9_T4_magica_distinta_primitiva_8_150}):
+
+\medskip
+\textbf{Teorema (Teorema \#1529 y extensión estructural en régimen con signo $\pm z^2$).}
+\emph{Sean $a, b, c, d \in \mathbb{Z}_{>0}$ con $a \ne b$, $\gcd(a, b) = 1$, $2 a^2 - b^2 = c^2$ y $a^2 + 8 b^2 = d^2$. Entonces $M(a, b)$ cumple incondicionalmente:}
+\begin{enumerate}
+  \item \emph{Ocho sumas mágicas iguales a $12 a^2 b^2 = 3 E$ (con forma normal $E = 4 a^2 b^2$, $U = 4 b^2(a^2 - b^2)$, $V = -a^4 - 4 a^2 b^2$).}
+  \item \emph{Siete cuadrados con signo no nulos ($+5$ positivos y $-2$ negativos: $c_{02} = -a^4 < 0$ y $c_{21} = -(a^2 - 2 b^2)^2 < 0$) en geometría $T_4$.}
+  \item \emph{Nueve entradas enteras no nulas y distintas dos a dos, primitividad global ($\gcd = 1$), $c_{10} \ne r^2$ ($c_{10} \equiv 7 \pmod 8$) y $c_{12} \ne -r^2$ ($c_{12} \equiv 1 \pmod 8$).}
+  \item \emph{Identidades de eliminación $8 c^2 + d^2 = 17 a^2$ y $2 d^2 - c^2 = 17 b^2$, y testigo canónico más pequeño $(a, b, c, d) = (97, 7, 137, 99)$ (centro $1358^2 = 1\,844\,164$) con conteo \textbf{exacto} $7/9$ ($c_{10}, c_{12} \notin \{\pm r^2\}$).}
+\end{enumerate}
+\medskip
+
+\textbf{Delimitación honesta del alcance.} Este resultado pertenece explícitamente al \textbf{régimen con signo} ($\pm z^2$, al contener siempre dos entradas estrictamente negativas $c_{02}, c_{21} < 0$). \textbf{No} produce soluciones en el dominio principal estrictamente positivo ($+z^2 > 0$) de MILO, donde siguen abiertos un segundo $7/9$ distinto de AB1, todo $8/9$, el cierre global de $N_3$ y el problema general $9/9$ ($\omega(E) \ge 4$). Además, como precisó la auditoría independiente de Codex (8 de diciembre de 2026), los residuos $7$ y $1 \pmod 8$ descartan un signo por casilla libre, por lo que el predicado universal garantiza \emph{al menos} siete cuadrados con signo (el conteo exacto $7/9$ se certifica individualmente en el testigo $(97, 7)$).
+
+\section{Forma normal, distinción de 36 pares y primitividad automática}
+Al escribir $E = 4 a^2 b^2$, $U = 4 b^2 (a^2 - b^2)$ y $V = -a^4 - 4 a^2 b^2$ (Motor 1), se verifica inmediatamente que las nueve entradas de $M(a, b)$ reproducen la forma normal mágica estándar, fijando automáticamente las ocho sumas en $3 E = 12 a^2 b^2$ y la suma total en $9 E = 36 a^2 b^2$. De $2 a^2 - b^2 = c^2$ con $\gcd(a, b) = 1$ se deduce por aritmética módulo $2$ y $8$ que tanto $a$ como $b$ son impares ($a^2 \equiv b^2 \equiv a^4 \equiv b^4 \equiv a^2 b^2 \equiv 1 \pmod 8$) \cite{dem}. De ello se siguen tres propiedades estructurales:
+\begin{enumerate}
+  \item \textbf{Distinción de los $36$ pares:} Toda diferencia entre dos entradas distintas de $M(a, b)$ factoriza sobre uno de ocho polinomios estrictamente no nulos (cinco positivos/no nulos por $a \ne b$ y sumas de cuadrados, más tres impares $\bmod\,8$: $a^4 + 8 a^2 b^2 - 4 b^4 \equiv 5$, $a^4 + 12 a^2 b^2 - 8 b^4 \equiv 5$ y $a^4 + 6 a^2 b^2 - 2 b^4 \equiv 5 \pmod 8$).
+  \item \textbf{Primitividad global en dos casillas:} Basta observar que $|c_{02}| = a^4$ y $|c_{22}| = 4 b^4$. Como $a$ es impar y $\gcd(a, b) = 1$, resulta $\gcd(a^4, 4 b^4) = 1$, forzando $\gcd = 1$ sobre las nueve entradas.
+  \item \textbf{Bloqueo $\bmod\,8$:} $c_{10} \equiv -(1 + 4 - 4) \equiv 7 \pmod 8$ impide $c_{10} = +r^2$, y $c_{12} \equiv 1 + 12 - 4 \equiv 1 \pmod 8$ impide $c_{12} = -r^2$.
+\end{enumerate}
+
+\section{Puente elíptico $E_{\mathrm{MILO}}$, necesidad y testigo canónico $(97, 7)$}
+El Motor 2 demuestra las identidades de eliminación $8 c^2 + d^2 = 17 a^2$ y $2 d^2 - c^2 = 17 b^2$, así como el puente polinómico de grado $6$ que transforma cualquier punto entero $(r, s, z, w)$ con $s^2 = z^2 + w^2$ y $r^2 = z^2 + 17 w^2$ (asociado a $E_{\mathrm{MILO}} : Y^2 = t(t-16)(t-17)$) en una solución $(A, B, C, D)$ de $2 A^2 - B^2 = C^2$ y $A^2 + 8 B^2 = D^2$. El Motor 3 prueba la necesidad formal de $a \ne b$ (en $(1, 1, 1, 3)$ colapsan $c_{00} = c_{11} = c_{22} = 4$) y de $\gcd(a, b) = 1$ (multiplicar por $3$ induce el factor común $3^4 = 81$). Finalmente, el Motor 4 certifica el testigo canónico $(a, b, c, d) = (97, 7, 137, 99)$:
+\[
+M(97, 7) = \begin{pmatrix}
++1918^2 & +9507^2 & -9409^2 \\
+-90\,363\,841 & +1358^2 & +94\,052\,169 \\
++9603^2 & -9311^2 & +98^2
+\end{pmatrix},
+\]
+cuyo conteo es \textbf{exactamente $7/9$ con signo}, pues $9505^2 < 90\,363\,841 < 9506^2$ y $9698^2 < 94\,052\,169 < 9699^2$.
+
+\section{Verificación formal en Lean 4.36.0 + Mathlib}
+El paquete \path{11_Teorema_1529_Familia_Parametrica_7de9_T4/} contiene el extracto puro (\texttt{Teorema1529\allowbreak FamiliaParametrica7de9T4.lean}) y el objetivo Lake extendido (\texttt{Teorema1529\allowbreak FamiliaParametrica7de9T4\allowbreak Verificado.lean}), compilados en serie (\texttt{LEAN\_NUM\_THREADS=1}, \texttt{EXIT\_CODE=0}, cero \texttt{sorry}, cero \texttt{sorryAx}, sin \texttt{native\_decide}, exclusivamente sobre axiomas estándar):
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}p{57mm}p{59mm}p{39mm}@{}}
+\hline
+\textbf{Declaración en Lean 4} & \textbf{Contenido certificado} & \textbf{Axiomas (\texttt{\#print axioms})} \\
+\hline
+\texttt{familia\_parametrica\_7de9\_T4\_magica\_}\\\texttt{distinta\_primitiva\_8\_150} & Teorema \#1529 puro (mágica, 7/9 con signo, distinta, primitiva) & \texttt{propext, choice, Quot.sound} \\
+\texttt{forma\_normal\_desplazamientos\_y\_}\\\texttt{signos\_1529} & Motor 1: forma normal $(E, U, V)$, suma $9 E$ y $c_{02}, c_{21} < 0$ & \texttt{propext, choice, Quot.sound} \\
+\texttt{identidad\_eliminacion\_y\_puente\_}\\\texttt{eliptico\_1529} & Motor 2: $8c^2+d^2=17a^2$ y puente polinómico a $E_{\mathrm{MILO}}$ & \texttt{propext, choice, Quot.sound} \\
+\texttt{necesidad\_hipotesis\_1529} & Motor 3: contraejemplos para $a \ne b$ y $\gcd(a, b) = 1$ & \texttt{propext, choice, Quot.sound} \\
+\texttt{testigo\_canonico\_97\_7\_conteo\_}\\\texttt{exacto\_7de9\_1529} & Motor 4: testigo $(97, 7)$ con conteo exacto $7/9$ ($c_{10}, c_{12}$ libres) & \texttt{propext, choice, Quot.sound} \\
+\texttt{teorema\_1529\_maestro\_familia\_7de9\_T4} & Teorema Maestro unificado del Logro \#11 & \texttt{propext, choice, Quot.sound} \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{bremner} A. Bremner, \emph{On squares of squares}, Acta Arithmetica 88 (1999), 289--297. \url{https://matwbn.icm.edu.pl/ksiazki/aa/aa88/aa8837.pdf}.
+\bibitem{cain} O. Cain, \emph{Gaussian Integers, Rings, Finite Fields, and the Magic Square of Squares}, arXiv:1908.03236 (2019). \url{https://arxiv.org/abs/1908.03236}.
+\bibitem{rome} N. Rome y S. Yamagishi, \emph{On the existence of magic squares of powers}, Research in Number Theory 11, 91 (2025). \url{https://doi.org/10.1007/s40993-025-00671-5}.
+\bibitem{auel} A. Auel y B. Singer, \emph{The algebraic geometry of 3-by-3 magic squares of squares}, arXiv:2609.09351 (2026). \url{https://arxiv.org/abs/2609.09351}.
+\bibitem{sec8150} Sistema MILO. Sección 8.150, \path{FORMAL_N3/FamiliaInfinita7de9_ConSigno_y_K3_8_150.lean}, declaración \path{familia_parametrica_7de9_T4_magica_distinta_primitiva_8_150} (líneas 228--414).
+\bibitem{dem} G. A. Rojas Avilés (Sistema MILO). \emph{Demostración completa del Teorema \#1529 de MILO}. Documento adjunto del paquete \path{11_Teorema_1529_Familia_Parametrica_7de9_T4}.
+\end{thebibliography}
+\end{document}

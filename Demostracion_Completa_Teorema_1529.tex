@@ -1,0 +1,104 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\setlength{\textwidth}{163mm}
+\setlength{\oddsidemargin}{-1.9mm}
+\setlength{\topmargin}{-15mm}
+\setlength{\textheight}{247mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\refname}{Referencias}
+
+\title{Demostración completa del Teorema \#1529 de MILO:\\
+Familia paramétrica elíptica $7/9$ con signo ($+5/-2$) en geometría $T_4$,\\
+forma normal, puente a $E_{\mathrm{MILO}}$ y testigo canónico exacto $(97, 7)$}
+\author{Guillermo Antonio Rojas Avilés\\MILO, Honda, Tolima, Colombia\\\url{https://cuadradosmagicos3x3.com/}}
+\date{9 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\section{Introducción y alcance del resultado}
+El proyecto MILO estudia como objetivo principal el problema abierto de existencia de una matriz mágica primitiva $3 \times 3$ formada por nueve cuadrados enteros estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$) y distintos con ocho sumas mágicas iguales (Niveles $N_1$ y $N_2$ cerrados; Nivel 3 triprimo $N_3$ en investigación). Como línea complementaria sobre cuadrados mágicos parciales $7/9$ en el \textbf{dominio extendido con signo} ($\pm z^2 \in \mathbb{Z}$), la Sección 8.150 formalizó la matriz paramétrica \texttt{matrizT4 a b} en geometría $T_4$ ($3\,T_2 + 1\,T_0$).
+
+\textbf{Enunciado completo (Teorema \#1529 y extensión estructural de cuatro motores).}
+El Teorema \#1529 del Índice Maestro de MILO (\path{familia_parametrica_7de9_T4_magica_distinta_primitiva_8_150}, Sección 8.150, líneas 228--414 de \path{FORMAL_N3/FamiliaInfinita7de9_ConSigno_y_K3_8_150.lean}) establece que para toda tupla de enteros positivos $(a, b, c, d)$ con $a \ne b$, $\gcd(a, b) = 1$, $2 a^2 - b^2 = c^2$ y $a^2 + 8 b^2 = d^2$, la matriz
+\[
+M(a, b) = \begin{pmatrix}
+4 b^2 (2 a^2 - b^2) & (a^2 + 2 b^2)^2 & -a^4 \\
+-(a^4 + 4 a^2 b^2 - 4 b^4) & 4 a^2 b^2 & a^4 + 12 a^2 b^2 - 4 b^4 \\
+a^2 (a^2 + 8 b^2) & -(a^2 - 2 b^2)^2 & 4 b^4
+\end{pmatrix}
+\]
+satisface: (1) ocho sumas mágicas iguales a $12 a^2 b^2$; (2) siete cuadrados con signo ($+5$ positivos y $-2$ negativos) en geometría $T_4$; (3) nueve entradas no nulas y distintas dos a dos; (4) primitividad global ($\gcd = 1$); y (5) $c_{10} \ne r^2$ y $c_{12} \ne -r^2$ para todo $r \in \mathbb{Z}$. Desarrollamos su demostración paso a paso junto con los cuatro motores estructurales (forma normal, puente elíptico $E_{\mathrm{MILO}}$, necesidad de hipótesis y testigo canónico exacto $(97, 7)$).
+
+\textbf{Delimitación honesta del alcance.} Esta familia pertenece estrictamente al \textbf{régimen con signo} ($\pm z^2$, con $c_{02} = -a^4 < 0$ y $c_{21} = -(a^2 - 2 b^2)^2 < 0$) y no aporta soluciones en el dominio principal estrictamente positivo ($+z^2 > 0$) de MILO. Asimismo, el teorema paramétrico garantiza \emph{al menos} siete cuadrados con signo en toda la familia (el conteo exacto $7/9$ se certifica en el testigo $(97, 7)$); el cierre global de $N_3$ y los problemas positivos $7/9$ (distinto de AB1), $8/9$ y $9/9$ permanecen abiertos.
+
+\section{Paso 1: Paridad forzada de $(a, b)$ y forma normal mágica (Motor 1)}
+\textbf{Lema de paridad.} \emph{Si $\gcd(a, b) = 1$ y $2 a^2 - b^2 = c^2$, entonces $a \equiv b \equiv 1 \pmod 2$.}
+\begin{itemize}
+  \item Si $2 \mid b$ ($b = 2 b'$), entonces $c^2 = 2(a^2 - 2 (b')^2)$ es par, luego $2 \mid c$ ($c = 2 c'$), de donde $2 a^2 = 4((b')^2 + (c')^2)$, forzando $2 \mid a$, contradiciendo $\gcd(a, b) = 1$. Luego $b$ es impar.
+  \item Al ser $b$ impar, $c^2 = 2 a^2 - b^2$ es impar, luego $c$ es impar y $b^2 \equiv c^2 \equiv 1 \pmod 8$. Así $2 a^2 = b^2 + c^2 \equiv 2 \pmod 8$, lo que da $a^2 \equiv 1 \pmod 4$, forzando $a$ impar.
+\end{itemize}
+En consecuencia, $a^2 \equiv b^2 \equiv a^4 \equiv b^4 \equiv a^2 b^2 \equiv 1 \pmod 8$.
+
+\textbf{Forma normal $(E, U, V)$.} Fijando $E = 4 a^2 b^2$, $U = 4 b^2 (a^2 - b^2)$ y $V = -a^4 - 4 a^2 b^2$, se comprueba por expansión directa que las nueve casillas de $M(a, b)$ coinciden con
+\[
+\begin{pmatrix}
+E + U & E - U - V & E + V \\
+E - U + V & E & E + U - V \\
+E - V & E + U + V & E - U
+\end{pmatrix}.
+\]
+Por tanto las ocho sumas (3 filas, 3 columnas y 2 diagonales) valen idénticamente $3 E = 12 a^2 b^2$, y la suma total de las nueve entradas es $9 E = 36 a^2 b^2$. Además, para $a > 0$ es inmediato $c_{02} = -a^4 < 0$, y como $a^2 \equiv 1 \pmod 2$ implica $a^2 \ne 2 b^2$, se tiene también $c_{21} = -(a^2 - 2 b^2)^2 < 0$.
+
+\section{Paso 2: Siete cuadrados con signo, no anulación, distinción y primitividad}
+\textbf{2.1. Los siete cuadrados con signo ($+5 / -2$).} Como $2 a^2 - b^2 = c^2$ ($c \ne 0$ pues $2 a^2 \equiv 2 \ne 1 \equiv b^2 \pmod 4$) y $a^2 + 8 b^2 = d^2$ ($d \ne 0$), las siete posiciones de $T_4$ son:
+\[
+\begin{aligned}
+c_{00} &= +(2 b c)^2, & c_{01} &= +(a^2 + 2 b^2)^2, & c_{02} &= -(a^2)^2, \\
+c_{11} &= +(2 a b)^2, & c_{20} &= +(a d)^2, & c_{21} &= -(a^2 - 2 b^2)^2, & c_{22} &= +(2 b^2)^2.
+\end{aligned}
+\]
+
+\textbf{2.2. Residuos $\bmod\,8$ en $c_{10}, c_{12}$ y no anulación.} Usando $a^4 \equiv b^4 \equiv a^2 b^2 \equiv 1 \pmod 8$:
+\[
+c_{10} = -(a^4 + 4 a^2 b^2 - 4 b^4) \equiv -(1 + 4 - 4) \equiv 7 \pmod 8, \qquad
+c_{12} = a^4 + 12 a^2 b^2 - 4 b^4 \equiv 1 + 4 - 4 \equiv 1 \pmod 8.
+\]
+Como todo cuadrado entero $r^2$ cumple $r^2 \bmod 8 \in \{0, 1, 4\}$ (y $-r^2 \bmod 8 \in \{0, 4, 7\}$), resulta incondicionalmente $c_{10} \ne +r^2$ y $c_{12} \ne -r^2$, además de $c_{10} \ne 0$ y $c_{12} \ne 0$. Las otras siete entradas son no nulas por ser cuadrados no nulos con signo.
+
+\textbf{2.3. Distinción de los $36$ pares.} Todas las $36$ diferencias $M_{ij} - M_{kl}$ se reducen linealmente a uno de ocho polinomios estrictamente no nulos:
+\begin{itemize}
+  \item $P_1 = 4 b^2 (a - b)(a + b) \ne 0$ (por $a \ne b$ y $a, b > 0$);
+  \item $P_2 = a^2 (a^2 + 4 b^2) > 0$, $P_3 = ((a-b)^2 + b^2)((a+b)^2 + b^2) > 0$, $P_4 = a^4 + 2 a^2 b^2 + 2 b^4 > 0$, $P_5 = (a^2 - 2 b^2)^2 + 4 b^4 > 0$;
+  \item $O_1 = a^4 + 8 a^2 b^2 - 4 b^4 \equiv 5$, $O_2 = a^4 + 12 a^2 b^2 - 8 b^4 \equiv 5$, $O_3 = a^4 + 6 a^2 b^2 - 2 b^4 \equiv 5 \pmod 8$ (todos impares, luego $\ne 0$).
+\end{itemize}
+
+\textbf{2.4. Primitividad global.} Sea $g \in \mathbb{N}$ un divisor común de las nueve magnitudes $|M_{ij}|$. En particular $g \mid |c_{02}| = a^4$ y $g \mid |c_{22}| = 4 b^4$. Como $a$ es impar ($\gcd(a, 2) = 1 \implies \gcd(a, 4) = 1$) y $\gcd(a, b) = 1$, se tiene $\gcd(a^4, 4 b^4) = 1$, lo que obliga a $g = 1$. \hfill$\square$
+
+\section{Paso 3: Eliminación, puente elíptico $E_{\mathrm{MILO}}$, necesidad y testigo $(97, 7)$}
+\textbf{Motor 2 (Puente elíptico):} De $2 a^2 - b^2 = c^2$ y $a^2 + 8 b^2 = d^2$ se obtienen las eliminaciones exactas $8 c^2 + d^2 = 17 a^2$ y $2 d^2 - c^2 = 17 b^2$. Más aún, para todo punto entero $(r, s, z, w) \in \mathbb{Z}_{>0}^4$ con $s^2 = z^2 + w^2$ y $r^2 = z^2 + 17 w^2$ (asociado a $E_{\mathrm{MILO}} : Y^2 = t(t-16)(t-17)$), los polinomios explícitos de grado $6$ $(A, B, C, D)$ de la Sección 8.150 satisfacen exactamente $A > 0$, $2 A^2 - B^2 = C^2$ y $A^2 + 8 B^2 = D^2$ (certificado en Lean 4 mediante \texttt{linear\_combination}).
+
+\textbf{Motor 3 (Necesidad):} Para $(a, b, c, d) = (1, 1, 1, 3)$, $2(1)^2 - 1^2 = 1^2$ y $1^2 + 8(1)^2 = 3^2$, pero $c_{00} = c_{11} = c_{22} = 4$ (viola \texttt{NueveDistintas}). Para $(a, b) = (3 a_0, 3 b_0)$, $3^4 = 81$ divide a las nueve entradas (viola \texttt{EsPrimitiva}).
+
+\textbf{Motor 4 (Testigo canónico $(97, 7, 137, 99)$ con conteo exacto $7/9$):} Con $a = 97$, $b = 7$, $c = 137$, $d = 99$ ($\gcd(97, 7) = 1$, $2\cdot 97^2 - 7^2 = 137^2$, $97^2 + 8\cdot 7^2 = 99^2$), el Teorema \#1529 certifica que $M(97, 7)$ es mágica (centro $E = 1358^2 = 1\,844\,164$, suma $5\,532\,492$), distinta, primitiva y con siete cuadrados con signo ($+1918^2, +9507^2, -9409^2, +1358^2, +9603^2, -9311^2, +98^2$). Las dos casillas libres cumplen
+\[
+9505^2 = 90\,345\,025 < |c_{10}| = 90\,363\,841 < 90\,364\,036 = 9506^2,
+\]
+\[
+9698^2 = 94\,051\,204 < |c_{12}| = 94\,052\,169 < 94\,070\,601 = 9699^2,
+\]
+lo que descarta ambos signos $\pm r^2$ en $c_{10}$ y $c_{12}$, certificando el conteo \textbf{exacto $7/9$}.
+
+\section{Paso 4: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+Los módulos \path{Teorema1529FamiliaParametrica7de9T4.lean} y \path{Teorema1529FamiliaParametrica7de9T4Verificado.lean} compilan en serie en Lean 4.36.0 + Mathlib (\texttt{EXIT\_CODE=0}, cero \texttt{sorry}, cero \texttt{sorryAx}, sin \texttt{native\_decide}) con sus $6/6$ declaraciones exclusivamente sobre \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\textbf{Alcance honesto.} El resultado rige en el régimen con signo ($\pm z^2$, $+5/-2$); el dominio principal estrictamente positivo ($+z^2 > 0$) de MILO (segundo $7/9$ distinto de AB1, $8/9$, cierre global de $N_3$ y $9/9$ general) permanece abierto.
+
+\end{document}

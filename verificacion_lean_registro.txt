@@ -1,0 +1,21 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'MILO_Seccion_8_150.familia_parametrica_7de9_T4_magica_distinta_primitiva_8_150' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO_Seccion_8_150.familia_parametrica_7de9_T4_magica_distinta_primitiva_8_150' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO_Seccion_8_150.forma_normal_desplazamientos_y_signos_1529' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO_Seccion_8_150.identidad_eliminacion_y_puente_eliptico_1529' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO_Seccion_8_150.necesidad_hipotesis_1529' depends on axioms: [propext, Quot.sound]
+'MILO_Seccion_8_150.testigo_canonico_97_7_conteo_exacto_7de9_1529' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO_Seccion_8_150.teorema_1529_maestro_familia_7de9_T4' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE_1: 0
+EXIT_CODE_2: 0
+LEAN_ACTIVOS: 0

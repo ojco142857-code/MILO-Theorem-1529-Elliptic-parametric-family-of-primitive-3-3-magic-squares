@@ -1,0 +1,27 @@
+VERIFICACION FINAL EN LEAN 4.36.0 + MATHLIB — LOGRO #11 (TEOREMA #1529)
+========================================================================
+Carpeta: F:\DEMOSTRACION\LOGROS_MATEMATICOS\11_Teorema_1529_Familia_Parametrica_7de9_T4
+Fecha y hora (Honda, Tolima): 2026-12-09 13:41 (-05:00)
+Toolchain: Lean 4.36.0 (leanprover/lean4:v4.36.0) + Mathlib local (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
+Ejecucion: estrictamente en serie (LEAN_NUM_THREADS=1, -j 1, LEAN_ACTIVOS: 0)
+
+Comandos ejecutados:
+  1. lean -j 1 --root=/tmp/lean_logro1529 -o /tmp/lean_logro1529/Teorema1529FamiliaParametrica7de9T4.olean Teorema1529FamiliaParametrica7de9T4.lean
+     -> EXIT_CODE_1: 0 (0 errores, 0 warnings)
+  2. lean -j 1 --root=/tmp/lean_logro1529 Teorema1529FamiliaParametrica7de9T4Verificado.lean
+     -> EXIT_CODE_2: 0 (0 errores, 0 warnings)
+
+Declaraciones certificadas (6/6 exclusivamente sobre axiomas estandar):
+  - MILO_Seccion_8_150.familia_parametrica_7de9_T4_magica_distinta_primitiva_8_150 : [propext, Classical.choice, Quot.sound]
+  - MILO_Seccion_8_150.forma_normal_desplazamientos_y_signos_1529                  : [propext, Classical.choice, Quot.sound]
+  - MILO_Seccion_8_150.identidad_eliminacion_y_puente_eliptico_1529                : [propext, Classical.choice, Quot.sound]
+  - MILO_Seccion_8_150.necesidad_hipotesis_1529                                    : [propext, Quot.sound]
+  - MILO_Seccion_8_150.testigo_canonico_97_7_conteo_exacto_7de9_1529               : [propext, Classical.choice, Quot.sound]
+  - MILO_Seccion_8_150.teorema_1529_maestro_familia_7de9_T4                        : [propext, Classical.choice, Quot.sound]
+
+Cero sorry, cero sorryAx, sin native_decide.
+Contraste exacto SymPy 1.14.0: forma normal (E, U, V) exacta, eliminaciones 8*c^2+d^2=17*a^2 y 2*d^2-c^2=17*b^2,
+y testigo canonico (a, b, c, d) = (97, 7, 137, 99) con centro 1358^2 = 1.844.164 y conteo exacto 7/9 con signo (+5/-2).
+Documentos PDF compilados en directorio temporal con MiKTeX (3 pasadas, 0 errores, 0 referencias indefinidas):
+  - Articulo_Cientifico_Teorema_1529.pdf (4 paginas)
+  - Demostracion_Completa_Teorema_1529.pdf (3 paginas)
